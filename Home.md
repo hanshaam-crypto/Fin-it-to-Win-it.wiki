@@ -412,18 +412,19 @@ We used Claude, an AI assistant, during this project. We built the base game on 
 - Added controls and points at the top of the screen.
 
 **What Claude helped with:**
-
-| Part of the game | How AI helped |
-| Font | Wrote the font in Text_Line.v. |
-| End screen | Showed the final score and the goal. Added YOU WIN and TIMES UP. |
-| Menu and goals | Made Play Again go back to the menu. |
-| Sprites and Images | Wrote the images drawing code from the pictures we gave it. |
-| Chest and trash | Made them fall and fade back in. Made the trash bob. Made the chest use the whole sand row. |
-| Fading and pop-ups | Wrote the fading help text and the points pop-ups. |
+- **Font:** Wrote the font in Text_Line.v.
+- **End screen:** Showed the final score and the goal. Added YOU WIN and TIMES UP.
+- **Menu and goals:** Made Play Again go back to the menu.
+- **Sprites and Images:** Wrote the images drawing code from the pictures we gave it.
+- **Chest and trash:** Made them fall and fade back in. Made the trash bob. Made the chest use the whole sand row.
+- **Fading and pop-ups:** Wrote the fading help text and the points pop-ups.
 
 ## 10. Citations
 
-**VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/), with ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [Project F: Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
+### Code from others
+
+**VGA driver (`vga_driver.v`)**
+Our professor, Dr. Peter Jamieson, gave us this file. It controls the timing for the monitor. He based it on [Project F's FPGA graphics guide](https://projectf.io/posts/fpga-graphics/). He also used ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). We did not change this file. Here is the top of the file, which credits these sources:
 
 ```verilog
 // Adaption by Peter Jamieson for DE2-115 from:
@@ -431,8 +432,19 @@ We used Claude, an AI assistant, during this project. We built the base game on 
 // and ideas from Alejandro and Wills project: https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki
 ```
 
-**Pin assignments.** From the course-provided `DE1_SoC_sets_up_pins.qsf`.
+**Pin assignments**
+The file that connects our code to the board's buttons and VGA port came from our class. It is called `DE1_SoC_sets_up_pins.qsf`.
 
-**Artwork.** $\color{red}{\text{TODO: where the pixel art in Game/Images came from, and any sources}}$
+### AI
 
-**AI assistance.** We used Claude (an AI assistant made by Anthropic) throughout this project. We decided how the game works and how it should look and move. 
+We used the AI Claude, to help with parts of this project. See [Section 9: How We Used AI](#9-how-we-used-ai) for the full list.
+
+### Pictures
+
+- **Pixel art:** TODO: say where the fish, shark, chest, boat and fisherman art came from.
+- **Coral:** Claude drew the coral based on example coral pictures we found online. TODO: add links to those pictures if you still have them.
+
+### Tools
+
+- [Intel Quartus Prime Lite](https://www.intel.com/content/www/us/en/products/details/fpga/development-tools/quartus-prime.html), to build the game for the board
+- [GitHub](https://github.com/hanshaam-crypto/Fin-it-to-Win-it), to share our code
