@@ -72,12 +72,18 @@ We first prototyped the game in Python (the `Game/` folder) to work out the game
 
 ## 3. How to Play
 
-| Button | Action |
-|---|---|
-| `KEY1` | Move the boat right (on the menu: choose **Hard**) |
-| `KEY2` | Move the boat left (on the menu: choose **Easy**) |
-| `KEY3` | Hold to lower the hook, release to raise it (on the menu: **Start**; at the end: **Play Again**) |
-| `KEY0` | Reset to the menu |
+The game is played with the four buttons on the DE1-SoC board.
+
+### Controls
+
+| Button | During the game | On the menu | On the end screen |
+|---|---|---|---|
+| KEY1 | Move the boat right | Choose Hard | |
+| KEY2 | Move the boat left | Choose Easy | |
+| KEY3 | Hold to lower the hook. Let go to raise it. | Start the game | Play again |
+| KEY0 | Reset to the menu | | Reset to the menu |
+
+### Points
 
 | Item | Points |
 |---|---|
@@ -86,12 +92,19 @@ We first prototyped the game in Python (the `Game/` folder) to work out the game
 | Large fish | +50 |
 | Treasure chest | +100 |
 | Shark | −50 |
-| Trash (Hard only) | −15 |
+| Trash (Hard mode only) | −15 |
 
-- **Goal:** 200 points on Easy, 300 on Hard, within 30 seconds. Reach it and the end screen says **YOU WIN**; otherwise it says **TIMES UP**.
-- The boat can't move while the hook is in the water.
-- If the shark touches a fish you're reeling in, it **eats** it: the fish disappears and you get 0 points, but the empty hook still has to reel all the way up. If the shark touches the chest, it knocks it back onto the sand.
-- Deeper items are worth more but take longer to reel in. The shark and chest reel in at half speed.
+### Playing a round
+
+1. Choose Easy or Hard on the menu. Then press KEY3 to start.
+2. Move the boat over a fish. Hold KEY3 to drop the hook.
+3. When the hook touches something, it grabs it and reels it up on its own.
+4. You get the points when the hook reaches the top.
+5. Keep fishing until the 30-second timer runs out.
+
+### Winning
+
+Each mode has a goal score. The goal is 200 points on Easy and 300 points on Hard. If you reach the goal, the end screen says **YOU WIN**. If not, it says **TIMES UP**. Press KEY3 to play again.
 
 ## 4. Design
 
