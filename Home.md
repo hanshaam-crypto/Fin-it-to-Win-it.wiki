@@ -165,82 +165,89 @@ on matching wooden signs at the top of the screen. See the demo video for detail
 
 ### 5.1 Overview
 
-![Menu screen](images/menu_screen.png)
+The game is built from many small pieces of Verilog called **modules**. Each module has one job. There are three kinds of modules.
 
-The design is split into three kinds of modules:
-- **Control** modules (`*_Control.v`) are clocked state machines that decide *where things are* and *what is happening*.
-- **Sprite / overlay** modules (`*_Sprite.v`, `*_Overlay.v`, `Text_Line.v` ...) are purely combinational. Given the current pixel `(x, y)`, they answer "is my object here, and what color is it?"
-- **The top level** (`fin_it_to_win_it.v`) connects everything and layers the sprites to produce the final color.
+- **Control modules** keep track of where things are and what is happening. Their names end in `_Control`. For example, `Boat_Control` moves the boat.
+- **Drawing modules** decide what each object looks like. Their names end in `_Sprite` or `_Overlay`. For example, `Boat_Sprite` draws the boat.
+- **The top module** is called `fin_it_to_win_it`. It connects all the other modules. It also decides which object shows on top when two of them overlap.
 
 ```mermaid
-flowchart LR
-    KEYS[KEY0-3 buttons] --> MENU[Menu_Control]
-    KEYS --> GAME[Game_Control]
-    KEYS --> BOAT[Boat_Control]
-    MENU --> TIMER[Timer_Control]
-    TIMER --> RESTART[Restart_Control]
-    KEYS --> RESTART
-    RESTART -- reset --> GAME
-    GAME <--> ITEMS[Fish / Shark / Chest / Trash Control]
-    VGA[vga_driver] -- pixel x,y --> SPRITES[Sprite and overlay modules]
-    BOAT --> SPRITES
-    GAME --> SPRITES
-    ITEMS --> SPRITES
-    SPRITES --> MIX[Layering and fades in top level]
-    MIX --> REG[Output registers] --> OUT[VGA pins]
+flowchart TD
+    A[Buttons and clock] --> B[Control modules: where things are]
+    B --> C[Drawing modules: what things look like]
+    D[VGA driver: which pixel is being drawn] --> C
+    C --> E[Top module: picks the color on top]
+    E --> F[Monitor]
 ```
 
 ### 5.2 Timing
 
-- `CLOCK_50` (50 MHz) drives everything.
-- `vga_driver.v` divides it to the 25 MHz VGA pixel clock and counts the pixel position (`xPixel`, `yPixel`) along with the sync signals.
-- Each moving object has a counter that produces a **frame tick** every 833,333 clock cycles (about 60 times per second). Movement, animation and fades all step on this tick, so speeds are measured in *pixels per frame*.
+The board has a clock that ticks 50 million times every second. Everything in the game runs on this clock.
+
+The monitor needs a slower clock. The VGA driver splits the main clock in half to make it. The VGA driver also keeps track of which pixel the monitor is drawing right now.
+
+The game moves things about 60 times every second. Each control module counts clock ticks. When it reaches 833,333 ticks, it moves its object one step. Then it starts counting again. This gives about 60 steps every second.
 
 ### 5.3 Game flow
+
+The game is always in one of four stages.
+
+1. **Menu.** The player picks Easy or Hard.
+2. **Wait.** The game waits for the player to let go of KEY3. This stops the hook from dropping right when the game starts.
+3. **Play.** The 30-second timer counts down.
+4. **Times up.** The end screen shows the score and the goal.
+
+Pressing KEY3 on the end screen goes back to the menu. Pressing KEY0 goes back to the menu from any stage.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Menu
-    Menu --> Playing: KEY3 released
-    Playing --> TimesUp: timer reaches 0
-    TimesUp --> Menu: KEY3 pressed and released (Play Again)
-    Playing --> Menu: KEY0
-    TimesUp --> Menu: KEY0
+    Menu --> Wait: KEY3 pressed
+    Wait --> Play: KEY3 released
+    Play --> TimesUp: timer hits 0
+    TimesUp --> Menu: KEY3 tapped
 ```
 
-- **`Menu_Control.v`** shows the Easy/Hard menu. It waits for `KEY3` to be *released* before starting, so the hook doesn't drop immediately.
-- **`Timer_Control.v`** counts down 30 seconds, but only while playing.
-- **`Restart_Control.v`** handles Play Again. `KEY3` is also the fishing button, so it is very likely held down at the moment time runs out. The module ignores `KEY3` for half a second and until it is let go, then waits for a fresh press *and release* before resetting the game. Without this, the end screen could disappear instantly.
+The Play Again button needed special care. KEY3 is also the fishing button. Players are often holding it when time runs out. So the game ignores KEY3 for half a second after time runs out. Then it waits for the player to let go. Only a new press counts as Play Again.
 
 ### 5.4 The game brain
 
-This part is `Game_Control.v`. A three-state machine runs the hook:
+The module `Game_Control` runs the hook and the score. The hook is always in one of three states.
 
-| State | What happens |
-|---|---|
-| `S_FISH` | Hook is free. `KEY3` held = hook goes down 2 px/frame, released = goes up. If the hook's hit box overlaps an item, grab it and go to `S_REEL`. |
-| `S_REEL` | Hook rises on its own, carrying the item (1 px/frame for shark and chest). If the shark touches a carried fish, the fish is eaten. If it touches the carried chest, the chest drops. |
-| `S_SCORE` | Hook is back at the top: add the points (clamped to −999…9999), tell the item to respawn, show the "+points" pop-up. |
+1. **Fish.** The player controls the hook with KEY3. If the hook touches an item, the game remembers which item it was. Then it moves to the next state.
+2. **Reel.** The hook rises on its own and carries the item. The shark and the chest rise at half speed because they are heavy.
+3. **Score.** The hook is back at the top. The game adds the points and sends the item back into the water. Then the hook goes back to the Fish state.
 
-- **Collision detection** uses rectangle overlap tests between the hook's hit box and each item, in parallel.
-- **Item IDs** are stored in `caught`: 1–6 = fish, 7 = shark, 8 = chest, 9–12 = trash.
-- After time runs out, nothing new can be caught and the score is frozen.
-- The score is converted to decimal digits for display with constant division (`/1000`, `/100`, `%10`).
+```mermaid
+stateDiagram-v2
+    [*] --> Fish
+    Fish --> Reel: hook touches an item
+    Reel --> Score: hook reaches the top
+    Score --> Fish
+```
+
+**How the game knows the hook touched something.** Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
+
+**The shark.** While the hook is reeling up, the game also checks the shark's hitbox. If the shark touches a fish on the hook, the fish is eaten. The player gets no points. If the shark touches the chest on the hook, the chest falls back to the sand.
 
 ### 5.5 Items and respawning
 
-| Module | Behavior |
-|---|---|
-| `Fish_Control.v` (×6) | Swims back and forth, randomly turning. When caught: hides off-screen for 1.5–6 s, then swims in from a random edge. Speed and size are set per instance (small/medium/large). |
-| `Shark_Control.v` | Crosses the screen at 3 px/frame. After leaving the screen, or being caught, it waits a random time and comes back from a random side at a random depth. |
-| `Chest_Control.v` | Sits on the sand. The sand is split into left/middle/right zones. When delivered, the chest hides for 0.75–1.5 s, then **falls in and fades in** at a random spot in a *different* zone. Starts each round at a random spot. |
-| `Trash_Control.v` (×4, Hard only) | **Bobs** ±2 px on a 3-second cycle. When delivered, hides 1–3 s, then sinks back into its spot while fading in. |
+Each item has its own control module.
 
-Every random choice comes from a 16- or 32-bit LFSR. Because players press buttons at unpredictable moments, the LFSR is in a different state each time, so the game plays differently every round.
+- **Fish** swim back and forth. They sometimes turn around at random. After a fish is caught, it hides for a random time. Then it swims back in from one side of the screen.
+- **The shark** swims across the screen at a random depth. After it leaves the screen, it waits a random time and comes back.
+- **The chest** sits on the sand. The sand is split into a left, middle and right zone. After the chest is caught, it comes back in a different zone. It falls into place and fades in.
+- **Trash** bobs slowly up and down. After a piece is caught, it fades back in at the same spot.
+
+The random choices come from LFSRs. These are circuits that make a list of random-looking numbers. The player presses buttons at unpredictable times. So the game gets a different number each time it needs one.
 
 ### 5.6 Drawing
 
-**Sprites.** Pixel art is stored directly in Verilog as constant tables, one row per line, one hex digit per art pixel giving a color index. For example, from `Chest_Sprite.v`:
+The game does not store the picture anywhere. Instead, it works out the color of each pixel at the moment the monitor draws it.
+
+For each pixel, every drawing module asks one question: "Is my object at this spot?" If the answer is yes, the module says what color to use.
+
+**Sprites.** Each picture in the game is called a **sprite**. Sprites are stored in the code as rows of numbers. Each number picks a color. A 0 means "see-through." Here are the first two rows of the treasure chest.
 
 ```verilog
 // 0 = empty, 1 = dark edge, 2 = wood, 3 = gold
@@ -248,64 +255,77 @@ Every random choice comes from a 16- or 32-bit LFSR. Because players press butto
 4'd1:  row = 64'h0122322222232210;
 ```
 
-- Each art pixel is drawn as a 3×3 block of screen pixels, giving the chunky, consistent pixel-art look.
-- `Coral_Sprite.v` stores five coral shapes, four color palettes and a mirror option, all chosen per instance with parameters.
+Each number in a row becomes a 3 by 3 square of pixels on the screen. This gives the game its chunky pixel-art look.
 
-**Text.** `Text_Line.v` draws one line of text from a built-in 5×7 pixel font. Position, scale and the text itself are module parameters, for example:
+**Layers.** When two objects overlap, the top module picks which one shows. It draws the background first. Then it draws each object on top in order. The last object drawn wins. The order goes from back to front:
+
+> sky, ocean and sand → coral → clouds → text → title sign → boat → fish → trash → shark → chest → hook → score and timer signs → pop-ups → menu → end screen
+
+**Fading.** Some things fade in and out. The game does this by mixing the object's color with the color behind it. At the start of a fade it uses only the background color. Then it slowly adds more of the object's color until the object is fully shown.
+
+**Keeping the picture clean.** The game holds each pixel's final color for a moment before sending it to the monitor. This makes sure the color is finished before the monitor reads it. Without this step, the screen showed static and a black line.
+
+### 5.7 The font
+
+All the text in the game uses a pixel font that we built ourselves. Each letter is a small grid that is 5 dots wide and 7 dots tall. A 1 means "color this dot." A 0 means "leave it empty." Here is the letter A.
+
+```
+01110
+10001
+10001
+11111
+10001
+10001
+10001
+```
+
+The module `Text_Line` draws one line of text. You tell it where the text goes, how big it is and what it says. Here is the line that draws TIMES UP on the end screen.
 
 ```verilog
 Text_Line #(.X0(200), .Y0(156), .SCALE(5), .LEN(8), .TEXT("TIMES UP")) T_UP(pixel_x, pixel_y, t_up);
 ```
 
-Numbers that change, like the score, timer and pop-up, are drawn by similar digit-drawing code inside their modules.
+`X0` and `Y0` set where the text starts. `SCALE` sets the size. At a scale of 5, each dot becomes a 5 by 5 square. `LEN` is the number of letters, and `TEXT` is what it says.
 
-**Layering.** The top level builds each pixel's color in priority order, with later layers drawn on top:
+We only added letters when we needed them. For example, we added the letter B when we wrote "BOAT" in the controls.
 
-> sky / ocean gradient / sand → coral → clouds → side text → title banner → boat → fish → trash → shark → chest → hook → score sign → timer → points pop-up → menu → end screen
+### 5.8 File guide
 
-**Fading.** Things fade in and out by blending with what's behind them:
-`color = (background × (16 − α) + foreground × α) / 16`, with α from 0 (invisible) to 16 (solid). This is used for:
-- the controls and points lists, which stay up 7 s into a round, then fade (`Fade_Control.v`)
-- respawning chests and trash
-- the "+15" / "EATEN" pop-up (`Score_Popup.v`), which turns red for anything bad
-
-**Output registers.** The final color and the sync/blank signals pass through two register stages before reaching the VGA pins, so the video DAC always samples values that have stopped changing (see [Results](#5-results)).
-
-### 5.7 File guide
-
-| File | Purpose |
+| File | What it does |
 |---|---|
-| `fin_it_to_win_it.v` | Top level: wiring, goal and win check, layering, fades, output registers |
-| `vga_driver.v` | VGA timing and pixel counter (provided by instructor, see [Citations](#8-citations)) |
-| `Menu_Control.v`, `Menu_Overlay.v` | Easy/Hard menu logic and drawing |
-| `Timer_Control.v`, `Timer_Sign.v` | 30-second countdown and its sign |
-| `Restart_Control.v`, `GameOver_Overlay.v` | Play Again logic and the end screen |
-| `Game_Control.v` | Hook, catching, reeling, scoring, shark interactions |
-| `Boat_Control.v`, `Boat_Sprite.v`, `Hook_Sprite.v` | Boat movement and drawing, hook drawing |
-| `Fish_*.v`, `Shark_*.v`, `Chest_*.v`, `Trash_*.v` | Item movement/respawn and drawing |
-| `Scoreboard.v`, `Title_Banner.v`, `Cloud.v`, `Coral_Sprite.v` | Scenery and signs |
-| `Text_Line.v`, `Fade_Control.v`, `Score_Popup.v` | Text, fading, points pop-up |
+| `fin_it_to_win_it.v` | The top module. Connects everything and picks the color on top. |
+| `vga_driver.v` | Talks to the monitor. Given to us by our professor. |
+| `Menu_Control.v`, `Menu_Overlay.v` | The Easy and Hard menu |
+| `Timer_Control.v`, `Timer_Sign.v` | The 30-second timer and its sign |
+| `Restart_Control.v`, `GameOver_Overlay.v` | The Play Again button and the end screen |
+| `Game_Control.v` | The hook, catching items and the score |
+| `Boat_Control.v`, `Boat_Sprite.v`, `Hook_Sprite.v` | The boat and the hook |
+| `Fish_`, `Shark_`, `Chest_` and `Trash_` files | How each item moves and what it looks like |
+| `Scoreboard.v`, `Title_Banner.v`, `Cloud.v`, `Coral_Sprite.v` | The signs and the scenery |
+| `Text_Line.v` | The font and drawing text |
+| `Fade_Control.v`, `Score_Popup.v` | Fading text and the points pop-ups |
 
-### 5.8 How to extend the project
+### 5.9 How to extend the project
 
-| To change... | Edit |
+Here is where to make common changes.
+
+| To change this | Edit this |
 |---|---|
-| Round length | `START` in `Timer_Control.v` |
-| Goal scores | `goal` in `fin_it_to_win_it.v` and the `GOAL 200/300` text in `Menu_Overlay.v`/`GameOver_Overlay.v` |
-| Point values | the `pts` case statement in `Game_Control.v` (and the POINTS list in the top level) |
-| Hook speed | `DOWN`, `UP`, `SLOW` in `Game_Control.v` |
-| Fish speed / size | the `Fish_Control` instances in the top level |
-| How long the side text stays up | `HOLD_FRAMES` in `Fade_Control.v` |
-| Coral placement | the `Coral_Sprite` parameters (`X0`, `SHAPE`, `COLOR`, `FLIP`, `BOTTOM`) in the top level |
+| How long a round lasts | `START` in `Timer_Control.v` |
+| The goal scores | `goal` in `fin_it_to_win_it.v` and the goal text in `Menu_Overlay.v` |
+| How many points each item is worth | The `pts` list in `Game_Control.v` |
+| How fast the boat moves | `SPEED` in `Boat_Control.v` |
+| How fast the hook moves | `DOWN`, `UP` and `SLOW` in `Game_Control.v` |
+| How long the help text stays up | `HOLD_FRAMES` in `Fade_Control.v` |
+| Where the coral sits | The `Coral_Sprite` lines in `fin_it_to_win_it.v` |
 
-**Adding a new item:**
-1. Write a `*_Control.v` (position, and respawn on a `respawn` pulse) and a `*_Sprite.v` (draw at a position).
-2. Give it a new ID in `Game_Control.v`: add a hit test, add it to `hit_any`/`hit_id`, give it a points value, and widen `respawn`.
-3. In the top level, draw it on the hook when `caught` equals its ID, and add it to the layering list.
+**To add a new item:**
 
-**New text** only needs a new `Text_Line` instance. If it uses a letter the font doesn't have yet, add a 5×7 pattern to `Text_Line.v`.
+1. Make a control module to move it and a sprite module to draw it.
+2. In `Game_Control.v`, give it a hitbox, an ID number and a point value.
+3. In the top module, add it to the drawing order.
 
-**Testing without the board.** We checked most features by simulating modules in [Icarus Verilog](https://steveicarus.github.io/iverilog/) and rendering screen images straight from the Verilog before compiling in Quartus.
+**To add new text,** add a new `Text_Line` line. If a letter is missing, add its 5 by 7 grid to `Text_Line.v`.
 
 ## 6. Results
 
