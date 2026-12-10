@@ -100,10 +100,10 @@ The main challenges were:
 
 ## 2. Background
 
-**DE1-SoC board.** The [[Terasic DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) has an Intel Cyclone V FPGA (5CSEMA5F31C6), a 50 MHz clock, four push buttons (`KEY0`–`KEY3`) and a VGA output driven by a video DAC. We used Quartus Prime 23.1 Lite to build the design.
+**DE1-SoC board.** The [Terasic DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) has an Intel Cyclone V FPGA (5CSEMA5F31C6), a 50 MHz clock, four push buttons (`KEY0`–`KEY3`) and a VGA output driven by a video DAC. We used Quartus Prime 23.1 Lite to build the design.
 
 **How VGA works.** A VGA monitor draws the screen one pixel at a time, left to right and top to bottom, about 60 times per second. For 640×480 at 60 Hz, the pixel clock is 25 MHz, and each line is 800 pixel-times long: 640 visible pixels plus a blanking period with a horizontal sync pulse. Each frame is 525 lines: 480 visible plus a blanking period with a vertical sync pulse. The design must supply the right red, green and blue values for each pixel at the moment the monitor draws it.
-More detail: [[Project F — Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/)](https://projectf.io/posts/fpga-graphics/) and [[Video Timings: VGA, SVGA, 720p, 1080p](https://projectf.io/posts/video-timings-vga-720p-1080p/)](https://projectf.io/posts/video-timings-vga-720p-1080p/).
+More detail: [Project F — Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/) and [Video Timings: VGA, SVGA, 720p, 1080p](https://projectf.io/posts/video-timings-vga-720p-1080p/).
 
 **"Racing the beam."** There is no stored image. For every pixel, the logic checks what should be at that `(x, y)` position (sky, a fish, a letter of text...) and outputs that color immediately. This is how early arcade machines and consoles worked. It saves memory, but all of the drawing logic must finish within one pixel's time.
 
@@ -138,7 +138,7 @@ More detail: [[Project F — Beginning FPGA Graphics](https://projectf.io/posts/
 
 ### 4.1 Overview
 
-![[Menu screen](https://claude.ai/chat/images/menu_screen.png)](images/menu_screen.png)
+![Menu screen](images/menu_screen.png)
 
 The design is split into three kinds of modules:
 - **Control** modules (`*_Control.v`) are clocked state machines that decide *where things are* and *what is happening*.
@@ -242,14 +242,14 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 - respawning chests and trash
 - the "+15" / "EATEN" pop-up (`Score_Popup.v`), which turns red for anything bad
 
-**Output registers.** The final color and the sync/blank signals pass through two register stages before reaching the VGA pins, so the video DAC always samples values that have stopped changing (see [[Results](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#5-results)](#5-results)).
+**Output registers.** The final color and the sync/blank signals pass through two register stages before reaching the VGA pins, so the video DAC always samples values that have stopped changing (see [Results](#5-results)).
 
 ### 4.7 File guide
 
 | File | Purpose |
 |---|---|
 | `fin_it_to_win_it.v` | Top level: wiring, goal and win check, layering, fades, output registers |
-| `vga_driver.v` | VGA timing and pixel counter (provided by instructor, see [[Citations](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#8-citations)](#8-citations)) |
+| `vga_driver.v` | VGA timing and pixel counter (provided by instructor, see [Citations](#8-citations)) |
 | `Menu_Control.v`, `Menu_Overlay.v` | Easy/Hard menu logic and drawing |
 | `Timer_Control.v`, `Timer_Sign.v` | 30-second countdown and its sign |
 | `Restart_Control.v`, `GameOver_Overlay.v` | Play Again logic and the end screen |
@@ -278,11 +278,11 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **New text** only needs a new `Text_Line` instance. If it uses a letter the font doesn't have yet, add a 5×7 pattern to `Text_Line.v`.
 
-**Testing without the board.** We checked most features by simulating modules in [[Icarus Verilog](https://steveicarus.github.io/iverilog/)](https://steveicarus.github.io/iverilog/) and rendering screen images straight from the Verilog before compiling in Quartus.
+**Testing without the board.** We checked most features by simulating modules in [Icarus Verilog](https://steveicarus.github.io/iverilog/) and rendering screen images straight from the Verilog before compiling in Quartus.
 
 ## 5. Results
 
-![[End screen](https://claude.ai/chat/images/end_screen.png)](images/end_screen.png)
+![End screen](images/end_screen.png)
 
 **FPGA resources.**
 
@@ -331,7 +331,7 @@ The most important lessons were:
 
 **🎥 Demo video:** ⚠️ **TODO:** YouTube link
 
-| [Menu](https://claude.ai/chat/images/menu_screen.png) | [Gameplay](https://claude.ai/chat/images/gameplay.png) (Hard) | [End](https://claude.ai/chat/images/end_screen.png) screen |
+| Menu | Gameplay (Hard) | End screen |
 |---|---|---|
 | ![Menu](images/menu_screen.png) | ![Gameplay](images/gameplay.png) | ![End](images/end_screen.png) |
 
@@ -341,7 +341,7 @@ The most important lessons were:
 
 ## 8. Citations
 
-**VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [[Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/)](https://projectf.io/posts/fpga-graphics/), with ideas from [[Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki)](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [[Project F — Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/)](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
+**VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/), with ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [Project F — Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
 
 ```verilog
 // Adaption by Peter Jamieson for DE2-115 from:
