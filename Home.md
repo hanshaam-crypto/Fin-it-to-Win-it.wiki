@@ -112,6 +112,7 @@ Each mode has a goal score. The goal is 200 points on Easy and 300 points on Har
 ### Game modes
 
 The game has two modes: Easy and Hard. Easy has a goal of 200 points. Hard has a goal of 300 points. Hard mode also adds trash to the water, which takes points away if you catch it.
+https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
 ### The timer
 
