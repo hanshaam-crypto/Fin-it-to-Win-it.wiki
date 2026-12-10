@@ -435,7 +435,7 @@ The file that connects our code to the board's buttons and VGA port came from ou
 
 ### AI
 
-We used the AI Claude, to help with parts of this project. See [Section 9: How We Used AI](#9-how-we-used-ai) for the full list.
+We used the AI Claude, to help with parts of this project. See [Section 9: AI Usage](#9-ai-usage) for the full list.
 
 ### Pictures
 
