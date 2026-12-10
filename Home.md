@@ -1,13 +1,13 @@
 # Fin It To Win It: An FPGA Fishing Game
 
-Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
+Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))<br>
 ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieson
 
 **Demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
-![Gameplay](images/gameplay.png)
-<img width="600" alt="gameplay" src="https://github.com/user-attachments/assets/dfed07de-c31d-4c0b-a60c-b37538b971ef" />
-
+<p align="center">
+  <img width="600" alt="gameplay" src="https://github.com/user-attachments/assets/dfed07de-c31d-4c0b-a60c-b37538b971ef" />
+</p>
 
 
 
