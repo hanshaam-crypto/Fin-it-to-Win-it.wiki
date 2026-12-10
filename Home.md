@@ -394,7 +394,7 @@ We built a full fishing game in Verilog on the DE1-SoC board. The game has a men
 | Level menu | $\color{red}{\text{TODO: link}}$ |
 | Timer running out and the Play Again screen | $\color{red}{\text{TODO: link}}$ |
 
-**Photos of the board and monitor:** $\color{red}{\text{TODO: add photos}}$
+**Image of the Board.**
 <img width="600" alt="Screenshot 2026-12-10 171123" src="https://github.com/user-attachments/assets/ce782a3c-e1a2-48b6-a828-843d56f74b24" />
 
 ## 9. AI Usage
