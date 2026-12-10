@@ -142,7 +142,7 @@ https://github.com/user-attachments/assets/d7176820-8b87-4bf9-abfd-54af8e79dc48
 In Hard mode, bottles and pop tabs float in the water. They slowly bob up and down. Catching trash costs you 15 points. After you catch a piece, it fades back in at the same spot.<br>
 https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
-### On-screen help
+### On-Screen Help
 
 The point values are listed in the top right corner of the screen. The controls are listed in the top left corner of the screen. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.<br>
 <p align="center">
@@ -150,13 +150,13 @@ The point values are listed in the top right corner of the screen. The controls 
   <img width="200" alt="controls" src="https://github.com/user-attachments/assets/e74861b6-83d6-499e-863b-3c44830a9cc7" />
 </p>
 
-### Point pop-ups
+### Point Pop-Ups
 
 When you score, the points pop up next to the scoreboard and then fade away. Points you gain show in white. Points you lose show in red.<br>
 https://github.com/user-attachments/assets/3d8785ac-5467-4fbc-80bc-8a5e11e92b34<br>
 https://github.com/user-attachments/assets/f1834c10-8935-46eb-b540-f04bb618f5e8
 
-### The scenery
+### The Scenery
 
 Clouds drift slowly across the sky. Coral grows on the sea floor in different colors and heights. The title, score and timer hang
 on matching wooden signs at the top of the screen. See the demo video for details
