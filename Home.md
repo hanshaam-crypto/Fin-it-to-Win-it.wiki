@@ -14,8 +14,8 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
 ## Contents
 1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it?)
 2. [Background](#2-background)
-3. [How to Play](#3-how-to-play)]
-4. [Features](#4-features)]
+3. [How to Play](#3-how-to-play)
+4. [Features](#4-features)
 5. [Design](#5-design)
     - [5.1 Overview](#51-overview)
     - [5.2 Timing](#52-timing)
