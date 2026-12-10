@@ -6,6 +6,8 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
 **Demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
 ![Gameplay](images/gameplay.png)
+<img width="1375" height="1040" alt="gameplay_photo_straightened" src="https://github.com/user-attachments/assets/74cdb38f-2854-4804-a336-6a76f88578a1" />
+
 
 ## Contents
 1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it?)
