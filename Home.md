@@ -1,89 +1,29 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Fin It To Win It — An FPGA Fishing Game</h1>
-<blockquote>
-Lily Phillips ([@phill260](https://github.com/phill260)) and [Alison hanshaw] ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
+# Fin It To Win It: An FPGA Fishing Game
+
+Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
 ECE 287, Fall 2026, Miami University, Dr. Peter Jamieson
-</blockquote>
-<p><strong>🎥 Demo video:</strong> ⚠️ <strong>TODO:</strong> paste YouTube link here</p>
-<p><a href="https://claude.ai/chat/images/gameplay.png">Gameplay</a></p>
-<h2>Contents</h2>
-<ol>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#1-problem-description">Problem Description</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#2-background">Background</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#3-how-to-play">How to Play</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#4-design">Design</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#5-results">Results</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#6-conclusion">Conclusion</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#7-pictures-and-video">Pictures and Video</a></li>
-<li><a href="https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#8-citations">Citations</a></li>
-</ol>
-<hr>
-<h2>1. Problem Description</h2>
-<p>The goal of this project was to build a complete, playable video game entirely in hardware: written in Verilog, running on the DE1-SoC FPGA board, displayed on a VGA monitor and controlled with the board's push buttons. No processor or software is involved. Every pixel on the screen is calculated by digital logic as the monitor draws it.</p>
-<p><em>Fin It To Win It</em> is a 30-second fishing game. The player steers a boat along the surface, lowers a hook into the ocean, and reels up whatever it catches. Fish of different sizes are worth different points, a treasure chest is worth the most, and the shark and floating trash take points away. The player picks Easy or Hard, and wins by reaching the goal score for that mode before time runs out.</p>
-<p>The main challenges were:</p>
-<ul>
-<li>drawing a detailed, animated scene with no frame buffer (no memory holding the image),</li>
-<li>building the game logic (movement, collisions, scoring, timing, menus) as state machines,</li>
-<li>keeping the design fast enough to produce a clean 640×480 VGA image.</li>
-</ul>
-<h2>2. Background</h2>
-<p><strong>DE1-SoC board.</strong> The <a href="https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&amp;No=836">Terasic DE1-SoC</a> has an Intel Cyclone V FPGA (5CSEMA5F31C6), a 50 MHz clock, four push buttons (<code>KEY0</code>–<code>KEY3</code>) and a VGA output driven by a video DAC. We used Quartus Prime 23.1 Lite to build the design.</p>
-<p><strong>How VGA works.</strong> A VGA monitor draws the screen one pixel at a time, left to right and top to bottom, about 60 times per second. For 640×480 at 60 Hz, the pixel clock is 25 MHz, and each line is 800 pixel-times long: 640 visible pixels plus a blanking period with a horizontal sync pulse. Each frame is 525 lines: 480 visible plus a blanking period with a vertical sync pulse. The design must supply the right red, green and blue values for each pixel at the moment the monitor draws it.
-More detail: <a href="https://projectf.io/posts/fpga-graphics/">Project F — Beginning FPGA Graphics</a> and <a href="https://projectf.io/posts/video-timings-vga-720p-1080p/">Video Timings: VGA, SVGA, 720p, 1080p</a>.</p>
-<p><strong>"Racing the beam."</strong> There is no stored image. For every pixel, the logic checks what should be at that <code>(x, y)</code> position (sky, a fish, a letter of text...) and outputs that color immediately. This is how early arcade machines and consoles worked. It saves memory, but all of the drawing logic must finish within one pixel's time.</p>
-<p><strong>Game logic in hardware.</strong> Everything that moves (boat, hook, fish, shark, chest, trash, clouds) is a register updated by a <strong>finite state machine</strong> about 60 times per second. Randomness, such as where items respawn, comes from <strong>LFSRs</strong> (linear-feedback shift registers): simple circuits that produce a sequence of numbers that looks random.</p>
-<p><strong>Project history.</strong> We first prototyped the game in Python (the <code>Game/</code> folder) to work out the gameplay and pixel art, then rebuilt it in Verilog for the FPGA (the <code>Quartus/</code> folder).</p>
-<h2>3. How to Play</h2>
 
-Button | Action
--- | --
-KEY1 | Move the boat right (on the menu: choose Hard)
-KEY2 | Move the boat left (on the menu: choose Easy)
-KEY3 | Hold to lower the hook, release to raise it (on the menu: Start; at the end: Play Again)
-KEY0 | Reset to the menu
-
-
-<p><em>These screenshots were rendered from the Verilog design in simulation.</em></p>
-<blockquote>
-<p>⚠️ <strong>TODO:</strong> add photos of the board and monitor running the game.</p>
-</blockquote>
-<h2>8. Citations</h2>
-<p><strong>VGA driver (<code>vga_driver.v</code>).</strong> Provided by our instructor, Peter Jamieson, adapted for the DE1 board from <a href="https://projectf.io/posts/fpga-graphics/">Project F's 640×480 VGA example</a>, with ideas from <a href="https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki">Alejandro and Will's Verilog Game Engine</a>. Video timings are from <a href="https://projectf.io/posts/video-timings-vga-720p-1080p/">Project F — Video Timings</a>. We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:</p>
-<pre><code class="language-verilog">// Adaption by Peter Jamieson for DE2-115 from:
-// 640x480 from https://projectf.io/posts/fpga-graphics/
-// and ideas from Alejandro and Wills project: https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki
-</code></pre>
-<p><strong>Pin assignments.</strong> From the course-provided <code>DE1_SoC_sets_up_pins.qsf</code>.</p>
-<p><strong>Artwork.</strong></p>
-<blockquote>
-<p>⚠️ <strong>TODO:</strong> say where the pixel art in <code>Game/Images</code> came from (drawn by us? based on a reference?) and link any sources.</p>
-</blockquote>
-<p><strong>AI assistance.</strong></p>
-<blockquote>
-<p>⚠️ <strong>TODO:</strong> if your course requires it, describe any AI tools you used and for what.</p>
-</blockquote>
-<p><strong>Everything else</strong> (game logic, sprites, text rendering, menus, effects) was written by our team.</p></body></html><!--EndFragment-->
-</body>
-</html># Fin It To Win It — An FPGA Fishing Game
-
-> ⚠️ **TODO:** Team member names, course number and semester
-> (GitHub: [[@phill260](https://github.com/phill260)](https://github.com/phill260), [[@hanshaam-crypto](https://github.com/hanshaam-crypto)](https://github.com/hanshaam-crypto))
-
-**🎥 Demo video:** ⚠️ **TODO:** paste YouTube link here
+**Demo video:** TODO: paste YouTube link here
 
 ![Gameplay](images/gameplay.png)
 
 ## Contents
-1. [[Problem Description](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#1-problem-description)](#1-problem-description)
-2. [[Background](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#2-background)](#2-background)
-3. [[How to Play](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#3-how-to-play)](#3-how-to-play)
-4. [[Design](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#4-design)](#4-design)
-5. [[Results](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#5-results)](#5-results)
-6. [[Conclusion](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#6-conclusion)](#6-conclusion)
-7. [[Pictures and Video](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#7-pictures-and-video)](#7-pictures-and-video)
-8. [[Citations](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#8-citations)](#8-citations)
+1. [Problem Description](#1-problem-description)
+2. [Background](#2-background)
+3. [How to Play](#3-how-to-play)
+4. [Design](#4-design)
+    - [4.1 Overview](#41-overview)
+    - [4.2 Timing](#42-timing)
+    - [4.3 Game flow](#43-game-flow)
+    - [4.4 The game brain](#44-the-game-brain)
+    - [4.5 Items and respawning](#45-items-and-respawning)
+    - [4.6 Drawing](#46-drawing)
+    - [4.7 File guide](#47-file-guide)
+    - [4.8 How to extend the project](#48-how-to-extend-the-project)
+5. [Results](#5-results)
+6. [Conclusion](#6-conclusion)
+7. [Pictures and Video](#7-pictures-and-video)
+8. [Citations](#8-citations)
 
 ---
 
@@ -103,7 +43,7 @@ The main challenges were:
 **DE1-SoC board.** The [Terasic DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) has an Intel Cyclone V FPGA (5CSEMA5F31C6), a 50 MHz clock, four push buttons (`KEY0`–`KEY3`) and a VGA output driven by a video DAC. We used Quartus Prime 23.1 Lite to build the design.
 
 **How VGA works.** A VGA monitor draws the screen one pixel at a time, left to right and top to bottom, about 60 times per second. For 640×480 at 60 Hz, the pixel clock is 25 MHz, and each line is 800 pixel-times long: 640 visible pixels plus a blanking period with a horizontal sync pulse. Each frame is 525 lines: 480 visible plus a blanking period with a vertical sync pulse. The design must supply the right red, green and blue values for each pixel at the moment the monitor draws it.
-More detail: [Project F — Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/) and [Video Timings: VGA, SVGA, 720p, 1080p](https://projectf.io/posts/video-timings-vga-720p-1080p/).
+More detail: [Project F: Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/) and [Video Timings: VGA, SVGA, 720p, 1080p](https://projectf.io/posts/video-timings-vga-720p-1080p/).
 
 **"Racing the beam."** There is no stored image. For every pixel, the logic checks what should be at that `(x, y)` position (sky, a fish, a letter of text...) and outputs that color immediately. This is how early arcade machines and consoles worked. It saves memory, but all of the drawing logic must finish within one pixel's time.
 
@@ -185,9 +125,9 @@ stateDiagram-v2
 - **`Timer_Control.v`** counts down 30 seconds, but only while playing.
 - **`Restart_Control.v`** handles Play Again. `KEY3` is also the fishing button, so it is very likely held down at the moment time runs out. The module ignores `KEY3` for half a second and until it is let go, then waits for a fresh press *and release* before resetting the game. Without this, the end screen could disappear instantly.
 
-### 4.4 The game brain: `Game_Control.v`
+### 4.4 The game brain
 
-A three-state machine runs the hook:
+This part is `Game_Control.v`. A three-state machine runs the hook:
 
 | State | What happens |
 |---|---|
@@ -286,7 +226,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **FPGA resources.**
 
-> ⚠️ **TODO:** update the table from your final compile (Quartus → Compilation Report → Fitter → Summary). The numbers below are from a compile earlier in development.
+> TODO: update the table from your final compile (Quartus, Compilation Report, Flow Summary). The numbers below are from a compile earlier in development.
 
 | Resource | Used |
 |---|---|
@@ -311,7 +251,8 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 | Score changed after time ran out | An item being reeled in at 0 s still scored | Freeze scoring and catching once time is up |
 
 **Score analysis.** From the hook speed, item depths and respawn delays, the theoretical maximum score in 30 seconds is about 790 points. That would need perfect timing and every fish reappearing right under the hook. We set the goals at 200 (Easy) and 300 (Hard) as reachable but challenging.
-> ⚠️ **TODO:** add playtest results, e.g. average scores from classmates, and whether you adjusted the goals.
+
+> TODO: add playtest results, e.g. average scores from classmates, and whether you adjusted the goals.
 
 ## 6. Conclusion
 
@@ -325,11 +266,26 @@ The most important lessons were:
 - **Mind the timing.** In a "racing the beam" design, every feature added to the screen makes the per-pixel logic longer. Registering the outputs and keeping sprite logic simple were essential for a clean image.
 - **Simulate before compiling.** Rendering frames and testing modules in simulation caught several bugs much faster than compiling and testing on the board.
 
-> ⚠️ **TODO (optional):** future work ideas, e.g. sound through the audio codec, showing the score on the HEX displays, a high-score table.
+> TODO (optional): future work ideas, e.g. sound through the audio codec, showing the score on the HEX displays, a high-score table.
 
 ## 7. Pictures and Video
 
-**🎥 Demo video:** ⚠️ **TODO:** YouTube link
+**Full demo video:** TODO: YouTube link
+
+**Videos of each part of the game:**
+
+| What you see | Video |
+|---|---|
+| Boat moving, hook going down and up | TODO: link |
+| Catching small, medium and large fish | TODO: link |
+| Shark eating a fish on the hook | TODO: link |
+| Catching the chest | TODO: link |
+| Shark knocking the chest off the hook | TODO: link |
+| Hard level with trash | TODO: link |
+| Level menu | TODO: link |
+| Timer running out and the Play Again screen | TODO: link |
+
+**Screenshots:**
 
 | Menu | Gameplay (Hard) | End screen |
 |---|---|---|
@@ -337,11 +293,11 @@ The most important lessons were:
 
 *These screenshots were rendered from the Verilog design in simulation.*
 
-> ⚠️ **TODO:** add photos of the board and monitor running the game.
+> TODO: add photos of the board and monitor running the game.
 
 ## 8. Citations
 
-**VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/), with ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [Project F — Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
+**VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/), with ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [Project F: Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
 
 ```verilog
 // Adaption by Peter Jamieson for DE2-115 from:
@@ -352,9 +308,7 @@ The most important lessons were:
 **Pin assignments.** From the course-provided `DE1_SoC_sets_up_pins.qsf`.
 
 **Artwork.**
-> ⚠️ **TODO:** say where the pixel art in `Game/Images` came from (drawn by us? based on a reference?) and link any sources.
 
-**AI assistance.**
-> ⚠️ **TODO:** if your course requires it, describe any AI tools you used and for what.
+> TODO: say where the pixel art in `Game/Images` came from (drawn by us? based on a reference?) and link any sources.
 
-**Everything else** (game logic, sprites, text rendering, menus, effects) was written by our team.
+**AI assistance.** We used Claude (an AI assistant made by Anthropic) throughout this project. We decided how the game works and how it should look and move. Claude wrote most of the Verilog from those directions, including the sprite tables and the 5x7 font patterns. We compiled each version, tested it on the board, and sent back what was wrong or what to change, many times. The VGA driver is the only file written by someone else (see above).
