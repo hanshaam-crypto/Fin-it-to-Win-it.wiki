@@ -309,4 +309,4 @@ The most important lessons were:
 
 **Artwork.** $\color{red}{\text{TODO: where the pixel art in Game/Images came from, and any sources}}$
 
-**AI assistance.** We used Claude (an AI assistant made by Anthropic) throughout this project. We decided how the game works and how it should look and move. Claude wrote most of the Verilog from those directions, including the sprite tables and the 5x7 font patterns. We compiled each version, tested it on the board, and sent back what was wrong or what to change, many times. The VGA driver is the only file written by someone else (see above).
+**AI assistance.** We used Claude (an AI assistant made by Anthropic) throughout this project. We decided how the game works and how it should look and move. 
