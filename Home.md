@@ -112,7 +112,6 @@ Each mode has a goal score. The goal is 200 points on Easy and 300 points on Har
 ### Game modes
 
 The game has two modes: Easy and Hard. Easy has a goal of 200 points. Hard has a goal of 300 points. Hard mode also adds trash to the water, which takes points away if you catch it.
-https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
 ### The timer
 
@@ -136,11 +135,15 @@ The shark swims across the screen at a random depth. Catching it costs you 50 po
 
 ### Trash (Hard mode only)
 
-In Hard mode, bottles and pop tabs float in the water. They slowly bob up and down. Catching trash costs you 15 points. After you catch a piece, it fades back in at the same spot.
+In Hard mode, bottles and pop tabs float in the water. They slowly bob up and down. Catching trash costs you 15 points. After you catch a piece, it fades back in at the same spot.<br>
+https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
 ### On-screen help
 
-The controls are listed in the top left corner of the screen. The point values are listed in the top right corner. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.
+The controls are listed in the top left corner of the screen. The point values are listed in the top right corner. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.<br>
+![points](https://github.com/user-attachments/assets/643f800c-0a01-4c92-90e3-1a2185928474)
+![controls](https://github.com/user-attachments/assets/3e9b2393-2a38-423e-a32c-2b3646c3620d)
+
 
 ### Point pop-ups
 
