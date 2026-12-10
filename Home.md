@@ -188,7 +188,7 @@ The monitor needs a slower clock. The VGA driver splits the main clock in half t
 
 The game moves things about 60 times every second. Each control module counts clock ticks. When it reaches 833,333 ticks, it moves its object one step. Then it starts counting again. This gives about 60 steps every second.
 
-### 5.3 Game flow
+### 5.3 Game Flow
 
 The game is always in one of four stages.
 
@@ -210,7 +210,7 @@ stateDiagram-v2
 
 The Play Again button needed special care. KEY3 is also the fishing button. Players are often holding it when time runs out. So the game ignores KEY3 for half a second after time runs out. Then it waits for the player to let go. Only a new press counts as Play Again.
 
-### 5.4 The game brain
+### 5.4 Hook and Score
 
 The module `Game_Control` runs the hook and the score. The hook is always in one of three states.
 
@@ -226,11 +226,13 @@ stateDiagram-v2
     Score --> Fish
 ```
 
-**How the game knows the hook touched something.** Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
+## How the game knows the hook touched something
+Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
 
-**The shark.** While the hook is reeling up, the game also checks the shark's hitbox. If the shark touches a fish on the hook, the fish is eaten. The player gets no points. If the shark touches the chest on the hook, the chest falls back to the sand.
+## Shark Hitbox
+While the hook is reeling up, the game also checks the shark's hitbox. If the shark touches a fish on the hook, the fish is eaten. The player gets no points. If the shark touches the chest on the hook, the chest falls back to the sand.
 
-### 5.5 Items and respawning
+### 5.5 Items and Respawning
 
 Each item has its own control module.
 
@@ -245,9 +247,9 @@ The random choices come from LFSRs. These are circuits that make a list of rando
 
 The game does not store the picture anywhere. Instead, it works out the color of each pixel at the moment the monitor draws it.
 
-For each pixel, every drawing module asks one question: "Is my object at this spot?" If the answer is yes, the module says what color to use.
+For each pixel, every drawing module checks where the object is, and depending on the placement, it displays a certain color.
 
-**Sprites.** Each picture in the game is called a **sprite**. Sprites are stored in the code as rows of numbers. Each number picks a color. A 0 means "see-through." Here are the first two rows of the treasure chest.
+**Sprites.** Each picture in the game is called a **sprite**. Sprites are stored in the code as rows of numbers. Each number picks a color. A 0 means "see-through." For example, here are the first two rows of the treasure chest:
 
 ```verilog
 // 0 = empty, 1 = dark edge, 2 = wood, 3 = gold
@@ -257,17 +259,15 @@ For each pixel, every drawing module asks one question: "Is my object at this sp
 
 Each number in a row becomes a 3 by 3 square of pixels on the screen. This gives the game its chunky pixel-art look.
 
-**Layers.** When two objects overlap, the top module picks which one shows. It draws the background first. Then it draws each object on top in order. The last object drawn wins. The order goes from back to front:
+**Layers.** When two objects overlap, the top module picks which one it shows. It draws the background first. Then it draws each object on top in order. So whatever verilog was written last in the module is what will be displayed on top. The last object drawn wins. The order goes from back to front:
 
 > sky, ocean and sand → coral → clouds → text → title sign → boat → fish → trash → shark → chest → hook → score and timer signs → pop-ups → menu → end screen
 
 **Fading.** Some things fade in and out. The game does this by mixing the object's color with the color behind it. At the start of a fade it uses only the background color. Then it slowly adds more of the object's color until the object is fully shown.
 
-**Keeping the picture clean.** The game holds each pixel's final color for a moment before sending it to the monitor. This makes sure the color is finished before the monitor reads it. Without this step, the screen showed static and a black line.
+### 5.7 The Font
 
-### 5.7 The font
-
-All the text in the game uses a pixel font that we built ourselves. Each letter is a small grid that is 5 dots wide and 7 dots tall. A 1 means "color this dot." A 0 means "leave it empty." Here is the letter A.
+All the text in the game uses a pixel font that we built vibe-coding with Claude. Each letter is a small grid that is 5 dots wide and 7 dots tall. A 1 means "color this dot." A 0 means "leave it empty." Here is the letter A.
 
 ```
 01110
@@ -289,7 +289,7 @@ Text_Line #(.X0(200), .Y0(156), .SCALE(5), .LEN(8), .TEXT("TIMES UP")) T_UP(pixe
 
 We only added letters when we needed them. For example, we added the letter B when we wrote "BOAT" in the controls.
 
-### 5.8 File guide
+### 5.8 File Guide
 
 | File | What it does |
 |---|---|
@@ -305,7 +305,7 @@ We only added letters when we needed them. For example, we added the letter B wh
 | `Text_Line.v` | The font and drawing text |
 | `Fade_Control.v`, `Score_Popup.v` | Fading text and the points pop-ups |
 
-### 5.9 How to extend the project
+### 5.9 How to Extend The Project
 
 Here is where to make common changes.
 
