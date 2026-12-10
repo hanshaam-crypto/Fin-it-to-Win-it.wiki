@@ -227,11 +227,9 @@ stateDiagram-v2
     Score --> Fish
 ```
 
-## How the game knows the hook touched something
-Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
+**How the game knows the hook touched something.** Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
 
-## Shark Hitbox
-While the hook is reeling up, the game also checks the shark's hitbox. If the shark touches a fish on the hook, the fish is eaten. The player gets no points. If the shark touches the chest on the hook, the chest falls back to the sand.
+**Shark Hitbox.** While the hook is reeling up, the game also checks the shark's hitbox. If the shark touches a fish on the hook, the fish is eaten. The player gets no points. If the shark touches the chest on the hook, the chest falls back to the sand.
 
 ### 5.5 Items and Respawning
 
