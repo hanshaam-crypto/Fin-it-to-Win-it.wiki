@@ -259,7 +259,7 @@ For each pixel, every drawing module checks where the object is, and depending o
 
 Each number in a row becomes a 3 by 3 square of pixels on the screen. This gives the game its chunky pixel-art look.
 
-**Layers.** When two objects overlap, the top module picks which one it shows. It draws the background first. Then it draws each object on top in order. So whatever verilog was written last in the module is what will be displayed on top. The last object drawn wins. The order goes from back to front:
+**Layers.** When two objects overlap, the top module picks which one it shows. It draws the background first. Then it draws each object on top in order. So, the Verilog that was written last in the module is what will be displayed on top. The order goes from back to front:
 
 > sky, ocean and sand → coral → clouds → text → title sign → boat → fish → trash → shark → chest → hook → score and timer signs → pop-ups → menu → end screen
 
