@@ -73,7 +73,7 @@ KEY0 | Reset to the menu
 
 **🎥 Demo video:** ⚠️ **TODO:** paste YouTube link here
 
-![[Gameplay](https://claude.ai/chat/images/gameplay.png)](images/gameplay.png)
+![Gameplay](images/gameplay.png)
 
 ## Contents
 1. [[Problem Description](https://claude.ai/chat/635dd628-d343-4ddb-88cf-4e4d9f1fb5e1#1-problem-description)](#1-problem-description)
