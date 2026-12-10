@@ -3,7 +3,7 @@
 Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
 ECE 287, Fall 2026, Miami University, Dr. Peter Jamieson
 
-**Demo video:** TODO: paste YouTube link here
+**Demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
 ![Gameplay](images/gameplay.png)
 
@@ -226,7 +226,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **FPGA resources.**
 
-> TODO: update the table from your final compile (Quartus, Compilation Report, Flow Summary). The numbers below are from a compile earlier in development.
+> $\color{red}{\text{TODO: update this table from your final compile (Quartus, Compilation Report, Flow Summary). These numbers are from an earlier compile.}}$
 
 | Resource | Used |
 |---|---|
@@ -252,7 +252,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **Score analysis.** From the hook speed, item depths and respawn delays, the theoretical maximum score in 30 seconds is about 790 points. That would need perfect timing and every fish reappearing right under the hook. We set the goals at 200 (Easy) and 300 (Hard) as reachable but challenging.
 
-> TODO: add playtest results, e.g. average scores from classmates, and whether you adjusted the goals.
+**Playtest results.** $\color{red}{\text{TODO: average scores from classmates, and whether you changed the goals}}$
 
 ## 6. Conclusion
 
@@ -266,24 +266,24 @@ The most important lessons were:
 - **Mind the timing.** In a "racing the beam" design, every feature added to the screen makes the per-pixel logic longer. Registering the outputs and keeping sprite logic simple were essential for a clean image.
 - **Simulate before compiling.** Rendering frames and testing modules in simulation caught several bugs much faster than compiling and testing on the board.
 
-> TODO (optional): future work ideas, e.g. sound through the audio codec, showing the score on the HEX displays, a high-score table.
+**Future work.** $\color{red}{\text{TODO (optional): ideas such as sound, score on the HEX displays, a high-score table}}$
 
 ## 7. Pictures and Video
 
-**Full demo video:** TODO: YouTube link
+**Full demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
 **Videos of each part of the game:**
 
 | What you see | Video |
 |---|---|
-| Boat moving, hook going down and up | TODO: link |
-| Catching small, medium and large fish | TODO: link |
-| Shark eating a fish on the hook | TODO: link |
-| Catching the chest | TODO: link |
-| Shark knocking the chest off the hook | TODO: link |
-| Hard level with trash | TODO: link |
-| Level menu | TODO: link |
-| Timer running out and the Play Again screen | TODO: link |
+| Boat moving, hook going down and up | $\color{red}{\text{TODO: link}}$ |
+| Catching small, medium and large fish | $\color{red}{\text{TODO: link}}$ |
+| Shark eating a fish on the hook | $\color{red}{\text{TODO: link}}$ |
+| Catching the chest | $\color{red}{\text{TODO: link}}$ |
+| Shark knocking the chest off the hook | $\color{red}{\text{TODO: link}}$ |
+| Hard level with trash | $\color{red}{\text{TODO: link}}$ |
+| Level menu | $\color{red}{\text{TODO: link}}$ |
+| Timer running out and the Play Again screen | $\color{red}{\text{TODO: link}}$ |
 
 **Screenshots:**
 
@@ -293,7 +293,7 @@ The most important lessons were:
 
 *These screenshots were rendered from the Verilog design in simulation.*
 
-> TODO: add photos of the board and monitor running the game.
+**Photos of the board and monitor:** $\color{red}{\text{TODO: add photos}}$
 
 ## 8. Citations
 
@@ -307,8 +307,6 @@ The most important lessons were:
 
 **Pin assignments.** From the course-provided `DE1_SoC_sets_up_pins.qsf`.
 
-**Artwork.**
-
-> TODO: say where the pixel art in `Game/Images` came from (drawn by us? based on a reference?) and link any sources.
+**Artwork.** $\color{red}{\text{TODO: where the pixel art in Game/Images came from, and any sources}}$
 
 **AI assistance.** We used Claude (an AI assistant made by Anthropic) throughout this project. We decided how the game works and how it should look and move. Claude wrote most of the Verilog from those directions, including the sprite tables and the 5x7 font patterns. We compiled each version, tested it on the board, and sent back what was wrong or what to change, many times. The VGA driver is the only file written by someone else (see above).
