@@ -2,8 +2,8 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Fin It To Win It — An FPGA Fishing Game</h1>
 <blockquote>
-<p>⚠️ <strong>TODO:</strong> Team member names, course number and semester
-(GitHub: <a href="https://github.com/phill260">@phill260</a>, <a href="https://github.com/hanshaam-crypto">@hanshaam-crypto</a>)</p>
+Lily Phillips ([@phill260](https://github.com/phill260)) and [partner name] ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
+ECE 287, Fall 2026, Miami University, Dr. Peter Jamieson
 </blockquote>
 <p><strong>🎥 Demo video:</strong> ⚠️ <strong>TODO:</strong> paste YouTube link here</p>
 <p><a href="https://claude.ai/chat/images/gameplay.png">Gameplay</a></p>
