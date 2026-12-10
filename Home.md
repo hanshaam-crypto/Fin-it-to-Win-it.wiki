@@ -41,14 +41,33 @@ The goal of this project was to build a complete, playable video game entirely i
 
 ## 2. Background
 
-**DE1-SoC board.** The [Terasic DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) has an Intel Cyclone V FPGA (5CSEMA5F31C6), a 50 MHz clock, four push buttons (`KEY0`–`KEY3`) and a VGA output driven by a video DAC. We used Quartus Prime 23.1 Lite to build the design.
+## 2. Background
 
-**How VGA works.** A VGA monitor draws the screen one pixel at a time, left to right and top to bottom, about 60 times per second. For 640×480 at 60 Hz, the pixel clock is 25 MHz, and each line is 800 pixel-times long: 640 visible pixels plus a blanking period with a horizontal sync pulse. Each frame is 525 lines: 480 visible plus a blanking period with a vertical sync pulse. The design must supply the right red, green and blue values for each pixel at the moment the monitor draws it.
-More detail: [Project F: Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/) and [Video Timings: VGA, SVGA, 720p, 1080p](https://projectf.io/posts/video-timings-vga-720p-1080p/).
+### What is an FPGA?
 
-**"Racing the beam."** There is no stored image. For every pixel, the logic checks what should be at that `(x, y)` position (sky, a fish, a letter of text...) and outputs that color immediately. This is how early arcade machines and consoles worked. It saves memory, but all of the drawing logic must finish within one pixel's time.
+An FPGA is a chip that can be turned into almost any digital circuit. You describe the circuit you want in code. The chip then rewires itself to become that circuit. This is different from a normal computer. A computer runs a program one step at a time. An FPGA builds real hardware that does many things at once.
 
-**Game logic in hardware.** Everything that moves (boat, hook, fish, shark, chest, trash, clouds) is a register updated by a **finite state machine** about 60 times per second. Randomness, such as where items respawn, comes from **LFSRs** (linear-feedback shift registers): simple circuits that produce a sequence of numbers that looks random.
+We used the **DE1-SoC** board. It has an FPGA chip, four push buttons and a VGA port for a monitor. You can learn more about the board on the [Terasic DE1-SoC page](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836).
+
+### What is Verilog?
+
+Verilog is the language we used to describe our circuits. It looks a bit like regular code. But each line describes a piece of hardware instead of a step in a program. We used Intel's **Quartus** software to turn our Verilog into a circuit on the board.
+
+### How a monitor draws a picture
+
+A monitor does not show the whole picture at once. It draws one dot at a time. These dots are called pixels. It starts at the top left and moves across each row. Then it moves down to the next row. Our screen has 640 pixels across and 480 rows down. The monitor redraws the whole screen 60 times every second.
+
+The board sends the monitor a color for every pixel. It has to send the right color at the exact moment that pixel is drawn. This system is called **VGA**. You can read more about it in [Project F's beginner guide to FPGA graphics](https://projectf.io/posts/fpga-graphics/).
+
+### How the game logic works
+
+Everything that moves in the game has a position. This includes the boat, the hook, the fish, the shark, the chest, the trash and the clouds. Each position is saved in a small piece of memory called a **register**.
+
+A **state machine** updates these positions about 60 times every second. A state machine is a circuit that is always in one "state," like "the hook is going down." It follows simple rules to decide what happens next and which state comes after.
+
+### How the game makes random choices
+
+Some things in the game are random. One example is where the chest shows up after you catch it. The game uses circuits called **LFSRs** to make these choices. LFSR stands for linear-feedback shift register. An LFSR makes a long list of numbers that looks random. The game picks a number from this list whenever it needs a random choice.
 
 **Project history.** We first prototyped the game in Python (the `Game/` folder) to work out the gameplay and pixel art, then rebuilt it in Verilog for the FPGA (the `Quartus/` folder).
 
