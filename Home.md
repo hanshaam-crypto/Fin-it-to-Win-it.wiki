@@ -78,10 +78,10 @@ The game is played with the four buttons on the DE1-SoC board.
 
 | Button | During the game | On the menu | On the end screen |
 |---|---|---|---|
-| KEY1 | Move the boat right | Choose Hard | |
-| KEY2 | Move the boat left | Choose Easy | |
+| KEY1 | Move the boat right | Choose Hard | - |
+| KEY2 | Move the boat left | Choose Easy | - |
 | KEY3 | Hold to lower the hook. Let go to raise it. | Start the game | Play again |
-| KEY0 | Reset to the menu | | Reset to the menu |
+| KEY0 | Reset to the menu | - | Reset to the menu |
 
 ### Points
 
