@@ -109,29 +109,33 @@ Each mode has a goal score. The goal is 200 points on Easy and 300 points on Har
 
 ## 4. Features
 
-### Game modes
+### Game Modes
 
-The game has two modes: Easy and Hard. Easy has a goal of 200 points. Hard has a goal of 300 points. Hard mode also adds trash to the water, which takes points away if you catch it.
+The game has two modes: Easy and Hard. Easy has a goal of 200 points. Hard has a goal of 300 points. Hard mode also adds trash to the water, which takes points away if you catch it.<br>
+https://github.com/user-attachments/assets/69846f2c-6ce5-4a02-a0f9-53e5b6090c91
 
-### The timer
+### The Timer
 
-Each round lasts 30 seconds. The timer hangs on a wooden sign next to the score. Its numbers turn red during the last 10 seconds as a warning. When time runs out, the game shows your score next to the goal.
+Each round lasts 30 seconds. The timer hangs on a wooden sign next to the score. Its numbers turn red during the last 10 seconds as a warning. When time runs out, the game shows your score next to the goal.<br>
+https://github.com/user-attachments/assets/ff3d0bf9-67f4-4c22-8309-cb749f6db4d8
 
-### The boat and hook
+### The Boat and Hook
 
-The boat moves left and right across the top of the water. Holding KEY3 lowers the hook, and letting go brings it back up. The boat cannot move while the hook is in the water. This keeps the fishing line straight and makes catching things harder.
+The boat moves left and right across the top of the water. Holding KEY3 lowers the hook, and letting go brings it back up. The boat cannot move while the hook is moving. This keeps the fishing line straight and makes catching things harder. If you lose a fish to a shark, the hook has to come all the way back to the top before you cast your line again. See the demo video for movements
 
 ### Fish
 
-There are small, medium and large fish. Small fish are worth 15 points, medium fish are worth 30 and large fish are worth 50. The bigger fish swim deeper and faster, so they are harder to catch. After you catch a fish, it comes back after a short random wait.
+There are small, medium and large fish. Small fish are worth 15 points, medium fish are worth 30 and large fish are worth 50. The bigger fish swim deeper and faster, so they are harder to catch. After you catch a fish, it comes back after a short random wait. See the demo video for point distribution and fish speed.
 
-### The treasure chest
+### The Treasure Chest
 
-The treasure chest sits on the sand and is worth 100 points. It is heavy, so the hook reels it up at half speed. After you catch it, the chest falls back in at a new spot. It slowly fades in as it falls.
+The treasure chest sits on the sand and is worth 100 points. It is heavy, so the hook reels it up at half speed. After you catch it, the chest falls back in at a new spot. It slowly fades in as it falls.<br>
+https://github.com/user-attachments/assets/b10a075c-704f-4788-b213-727c249443f2
 
-### The shark
-
-The shark swims across the screen at a random depth. Catching it costs you 50 points, and it also reels up at half speed. If the shark touches a fish on your hook, it eats the fish and you get no points. If it touches the chest on your hook, it knocks the chest back down to the sand.
+### The Shark
+The shark swims across the screen at a random depth. Catching it costs you 50 points, and it also reels up at half speed. If the shark touches a fish on your hook, it eats the fish and you get no points. The word EATEN pops up next to score board. If it touches the chest on your hook, it knocks the chest back down to the sand.<br>
+https://github.com/user-attachments/assets/5ce4b109-4841-4ee8-942d-ca6ca5a012ff<br>
+https://github.com/user-attachments/assets/d7176820-8b87-4bf9-abfd-54af8e79dc48
 
 ### Trash (Hard mode only)
 
@@ -140,7 +144,7 @@ https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
 ### On-screen help
 
-The controls are listed in the top left corner of the screen. The point values are listed in the top right corner. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.<br>
+The point values are listed in the top right corner of the screen. The controls are listed in the top left corner of the screen. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.<br>
 <p align="center">
   <img width="200" alt="points" src="https://github.com/user-attachments/assets/8f3d1efc-821d-4c32-8d9d-707240283ca6" />
   <img width="200" alt="controls" src="https://github.com/user-attachments/assets/e74861b6-83d6-499e-863b-3c44830a9cc7" />
@@ -148,11 +152,14 @@ The controls are listed in the top left corner of the screen. The point values a
 
 ### Point pop-ups
 
-When you score, the points pop up next to the scoreboard and then fade away. Points you gain show in white. Points you lose show in red. If the shark eats your fish, the word EATEN pops up in red.
+When you score, the points pop up next to the scoreboard and then fade away. Points you gain show in white. Points you lose show in red.<br>
+https://github.com/user-attachments/assets/3d8785ac-5467-4fbc-80bc-8a5e11e92b34<br>
+https://github.com/user-attachments/assets/f1834c10-8935-46eb-b540-f04bb618f5e8
 
 ### The scenery
 
-Clouds drift slowly across the sky. Coral grows on the sea floor in different colors and heights. The title, score and timer hang on matching wooden signs at the top of the screen.
+Clouds drift slowly across the sky. Coral grows on the sea floor in different colors and heights. The title, score and timer hang
+on matching wooden signs at the top of the screen. See the demo video for details
 
 ## 5. Design
 
