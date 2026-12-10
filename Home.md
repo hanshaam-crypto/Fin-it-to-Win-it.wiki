@@ -41,8 +41,6 @@ The goal of this project was to build a complete, playable video game entirely i
 
 ## 2. Background
 
-## 2. Background
-
 ### What is an FPGA?
 
 An FPGA is a chip that can be turned into almost any digital circuit. You describe the circuit you want in code. The chip then rewires itself to become that circuit. This is different from a normal computer. A computer runs a program one step at a time. An FPGA builds real hardware that does many things at once.
@@ -55,21 +53,22 @@ Verilog is the language we used to describe our circuits. It looks a bit like re
 
 ### How a monitor draws a picture
 
-A monitor does not show the whole picture at once. It draws one dot at a time. These dots are called pixels. It starts at the top left and moves across each row. Then it moves down to the next row. Our screen has 640 pixels across and 480 rows down. The monitor redraws the whole screen 60 times every second.
+A monitor does not show the whole picture at once. It draws one pixel at a time. It starts at the top left and moves across each row. Then it moves down to the next row. Our screen has 640 pixels across and 480 rows down. The monitor redraws the whole screen 60 times every second.
 
 The board sends the monitor a color for every pixel. It has to send the right color at the exact moment that pixel is drawn. This system is called **VGA**. You can read more about it in [Project F's beginner guide to FPGA graphics](https://projectf.io/posts/fpga-graphics/).
 
-### How the game logic works
+### The Game Logic
 
 Everything that moves in the game has a position. This includes the boat, the hook, the fish, the shark, the chest, the trash and the clouds. Each position is saved in a small piece of memory called a **register**.
 
-A **state machine** updates these positions about 60 times every second. A state machine is a circuit that is always in one "state," like "the hook is going down." It follows simple rules to decide what happens next and which state comes after.
+A **state machine** updates these positions about 60 times every second. A state machine is a circuit that is always in one "state," such as "the hook is going down." It follows simple rules to decide what happens next and which state comes after.
 
 ### How the game makes random choices
 
 Some things in the game are random. One example is where the chest shows up after you catch it. The game uses circuits called **LFSRs** to make these choices. LFSR stands for linear-feedback shift register. An LFSR makes a long list of numbers that looks random. The game picks a number from this list whenever it needs a random choice.
 
-**Project history.** We first prototyped the game in Python (the `Game/` folder) to work out the gameplay and pixel art, then rebuilt it in Verilog for the FPGA (the `Quartus/` folder).
+### Project History
+We first prototyped the game in Python (the `Game/` folder) to work out the gameplay and pixel art, then rebuilt it in Verilog for the FPGA (the `Quartus/` folder).
 
 ## 3. How to Play
 
