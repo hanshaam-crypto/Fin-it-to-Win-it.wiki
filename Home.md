@@ -14,20 +14,21 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
 ## Contents
 1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it?)
 2. [Background](#2-background)
-3. [How to Play](#3-how-to-play)
-4. [Design](#4-design)
-    - [4.1 Overview](#41-overview)
-    - [4.2 Timing](#42-timing)
-    - [4.3 Game flow](#43-game-flow)
-    - [4.4 The game brain](#44-the-game-brain)
-    - [4.5 Items and respawning](#45-items-and-respawning)
-    - [4.6 Drawing](#46-drawing)
-    - [4.7 File guide](#47-file-guide)
-    - [4.8 How to extend the project](#48-how-to-extend-the-project)
-5. [Results](#5-results)
-6. [Conclusion](#6-conclusion)
-7. [Pictures and Video](#7-pictures-and-video)
-8. [Citations](#8-citations)
+3. [How to Play](#3-how-to-play)]
+4. [Features](#4-features)]
+5. [Design](#5-design)
+    - [5.1 Overview](#51-overview)
+    - [5.2 Timing](#52-timing)
+    - [5.3 Game flow](#53-game-flow)
+    - [5.4 The game brain](#54-the-game-brain)
+    - [5.5 Items and respawning](#55-items-and-respawning)
+    - [5.6 Drawing](#56-drawing)
+    - [5.7 File guide](#57-file-guide)
+    - [5.8 How to extend the project](#58-how-to-extend-the-project)
+6. [Results](#6-results)
+7. [Conclusion](#7-conclusion)
+8. [Pictures and Video](#8-pictures-and-video)
+9. [Citations](#9-citations)
 
 ---
 
@@ -106,9 +107,51 @@ The game is played with the four buttons on the DE1-SoC board.
 
 Each mode has a goal score. The goal is 200 points on Easy and 300 points on Hard. If you reach the goal, the end screen says **YOU WIN**. If not, it says **TIMES UP**. Press KEY3 to play again.
 
-## 4. Design
+## 4. Features
 
-### 4.1 Overview
+### Game modes
+
+The game has two modes: Easy and Hard. Easy has a goal of 200 points. Hard has a goal of 300 points. Hard mode also adds trash to the water, which takes points away if you catch it.
+
+### The timer
+
+Each round lasts 30 seconds. The timer hangs on a wooden sign next to the score. Its numbers turn red during the last 10 seconds as a warning. When time runs out, the game shows your score next to the goal.
+
+### The boat and hook
+
+The boat moves left and right across the top of the water. Holding KEY3 lowers the hook, and letting go brings it back up. The boat cannot move while the hook is in the water. This keeps the fishing line straight and makes catching things harder.
+
+### Fish
+
+There are small, medium and large fish. Small fish are worth 15 points, medium fish are worth 30 and large fish are worth 50. The bigger fish swim deeper and faster, so they are harder to catch. After you catch a fish, it comes back after a short random wait.
+
+### The treasure chest
+
+The treasure chest sits on the sand and is worth 100 points. It is heavy, so the hook reels it up at half speed. After you catch it, the chest falls back in at a new spot. It slowly fades in as it falls.
+
+### The shark
+
+The shark swims across the screen at a random depth. Catching it costs you 50 points, and it also reels up at half speed. If the shark touches a fish on your hook, it eats the fish and you get no points. If it touches the chest on your hook, it knocks the chest back down to the sand.
+
+### Trash (Hard mode only)
+
+In Hard mode, bottles and pop tabs float in the water. They slowly bob up and down. Catching trash costs you 15 points. After you catch a piece, it fades back in at the same spot.
+
+### On-screen help
+
+The controls are listed in the top left corner of the screen. The point values are listed in the top right corner. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.
+
+### Point pop-ups
+
+When you score, the points pop up next to the scoreboard and then fade away. Points you gain show in white. Points you lose show in red. If the shark eats your fish, the word EATEN pops up in red.
+
+### The scenery
+
+Clouds drift slowly across the sky. Coral grows on the sea floor in different colors and heights. The title, score and timer hang on matching wooden signs at the top of the screen.
+
+## 5. Design
+
+### 5.1 Overview
 
 ![Menu screen](images/menu_screen.png)
 
@@ -135,13 +178,13 @@ flowchart LR
     MIX --> REG[Output registers] --> OUT[VGA pins]
 ```
 
-### 4.2 Timing
+### 5.2 Timing
 
 - `CLOCK_50` (50 MHz) drives everything.
 - `vga_driver.v` divides it to the 25 MHz VGA pixel clock and counts the pixel position (`xPixel`, `yPixel`) along with the sync signals.
 - Each moving object has a counter that produces a **frame tick** every 833,333 clock cycles (about 60 times per second). Movement, animation and fades all step on this tick, so speeds are measured in *pixels per frame*.
 
-### 4.3 Game flow
+### 5.3 Game flow
 
 ```mermaid
 stateDiagram-v2
@@ -157,7 +200,7 @@ stateDiagram-v2
 - **`Timer_Control.v`** counts down 30 seconds, but only while playing.
 - **`Restart_Control.v`** handles Play Again. `KEY3` is also the fishing button, so it is very likely held down at the moment time runs out. The module ignores `KEY3` for half a second and until it is let go, then waits for a fresh press *and release* before resetting the game. Without this, the end screen could disappear instantly.
 
-### 4.4 The game brain
+### 5.4 The game brain
 
 This part is `Game_Control.v`. A three-state machine runs the hook:
 
@@ -172,7 +215,7 @@ This part is `Game_Control.v`. A three-state machine runs the hook:
 - After time runs out, nothing new can be caught and the score is frozen.
 - The score is converted to decimal digits for display with constant division (`/1000`, `/100`, `%10`).
 
-### 4.5 Items and respawning
+### 5.5 Items and respawning
 
 | Module | Behavior |
 |---|---|
@@ -183,7 +226,7 @@ This part is `Game_Control.v`. A three-state machine runs the hook:
 
 Every random choice comes from a 16- or 32-bit LFSR. Because players press buttons at unpredictable moments, the LFSR is in a different state each time, so the game plays differently every round.
 
-### 4.6 Drawing
+### 5.6 Drawing
 
 **Sprites.** Pixel art is stored directly in Verilog as constant tables, one row per line, one hex digit per art pixel giving a color index. For example, from `Chest_Sprite.v`:
 
@@ -216,7 +259,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **Output registers.** The final color and the sync/blank signals pass through two register stages before reaching the VGA pins, so the video DAC always samples values that have stopped changing (see [Results](#5-results)).
 
-### 4.7 File guide
+### 5.7 File guide
 
 | File | Purpose |
 |---|---|
@@ -231,7 +274,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 | `Scoreboard.v`, `Title_Banner.v`, `Cloud.v`, `Coral_Sprite.v` | Scenery and signs |
 | `Text_Line.v`, `Fade_Control.v`, `Score_Popup.v` | Text, fading, points pop-up |
 
-### 4.8 How to extend the project
+### 5.8 How to extend the project
 
 | To change... | Edit |
 |---|---|
@@ -252,7 +295,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **Testing without the board.** We checked most features by simulating modules in [Icarus Verilog](https://steveicarus.github.io/iverilog/) and rendering screen images straight from the Verilog before compiling in Quartus.
 
-## 5. Results
+## 6. Results
 
 ![End screen](images/end_screen.png)
 
@@ -286,7 +329,7 @@ Numbers that change, like the score, timer and pop-up, are drawn by similar digi
 
 **Playtest results.** $\color{red}{\text{TODO: average scores from classmates, and whether you changed the goals}}$
 
-## 6. Conclusion
+## 7. Conclusion
 
 We built a complete, polished arcade-style fishing game in Verilog that runs on the DE1-SoC with no processor and no frame buffer. It includes:
 - a difficulty menu, a 30-second timed round, win/lose conditions, and a Play Again loop
@@ -300,7 +343,7 @@ The most important lessons were:
 
 **Future work.** $\color{red}{\text{TODO (optional): ideas such as sound, score on the HEX displays, a high-score table}}$
 
-## 7. Pictures and Video
+## 8. Pictures and Video
 
 **Full demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
@@ -327,7 +370,7 @@ The most important lessons were:
 
 **Photos of the board and monitor:** $\color{red}{\text{TODO: add photos}}$
 
-## 8. Citations
+## 9. Citations
 
 **VGA driver (`vga_driver.v`).** Provided by our instructor, Peter Jamieson, adapted for the DE1 board from [Project F's 640×480 VGA example](https://projectf.io/posts/fpga-graphics/), with ideas from [Alejandro and Will's Verilog Game Engine](https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki). Video timings are from [Project F: Video Timings](https://projectf.io/posts/video-timings-vga-720p-1080p/). We used it unchanged, except that the top level now routes its sync/blank outputs through output registers. From the file's header:
 
