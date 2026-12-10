@@ -116,7 +116,7 @@ https://github.com/user-attachments/assets/69846f2c-6ce5-4a02-a0f9-53e5b6090c91
 
 ### The Timer
 
-Each round lasts 30 seconds. The timer hangs on a wooden sign next to the score. Its numbers turn red during the last 10 seconds as a warning. When time runs out, the game shows your score next to the goal.<br>
+Each round lasts 30 seconds. The timer hangs on a wooden sign next to the score. Its numbers turn red during the last 10 seconds as a warning. When time runs out, the game shows your score next to the goal. If you get at least the goal or more, the game displays "You Win" otherwise "Times Up"<br>
 https://github.com/user-attachments/assets/ff3d0bf9-67f4-4c22-8309-cb749f6db4d8
 
 ### The Boat and Hook
