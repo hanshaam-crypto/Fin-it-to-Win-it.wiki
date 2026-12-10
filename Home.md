@@ -6,7 +6,8 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
 **Demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
 ![Gameplay](images/gameplay.png)
-<img width="1375" height="1040" alt="gameplay_photo_straightened" src="https://github.com/user-attachments/assets/74cdb38f-2854-4804-a336-6a76f88578a1" />
+<img width="1497" height="1170" alt="gameplay" src="https://github.com/user-attachments/assets/688a3904-033e-4b38-bb25-0d0d738d8005" />
+
 
 
 ## Contents
