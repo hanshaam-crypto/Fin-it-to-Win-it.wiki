@@ -142,8 +142,8 @@ https://github.com/user-attachments/assets/ae902c64-ddfe-4e5d-9700-acc9d08262e5
 
 The controls are listed in the top left corner of the screen. The point values are listed in the top right corner. Both lists fade away after 7 seconds so they don't get in the way. They come back when you return to the menu.<br>
 <p align="center">
-  <img width="600" height="708" alt="points" src="https://github.com/user-attachments/assets/8f3d1efc-821d-4c32-8d9d-707240283ca6" />
-  <img width="600" height="597" alt="controls" src="https://github.com/user-attachments/assets/e74861b6-83d6-499e-863b-3c44830a9cc7" />
+  <img width="200" alt="points" src="https://github.com/user-attachments/assets/8f3d1efc-821d-4c32-8d9d-707240283ca6" />
+  <img width="200" alt="controls" src="https://github.com/user-attachments/assets/e74861b6-83d6-499e-863b-3c44830a9cc7" />
 </p>
 
 ### Point pop-ups
