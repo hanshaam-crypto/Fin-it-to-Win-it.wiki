@@ -1,14 +1,14 @@
 # Fin It To Win It: An FPGA Fishing Game
 
 Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))
-ECE 287, Fall 2026, Miami University, Dr. Peter Jamieson
+ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieson
 
 **Demo video:** $\color{red}{\text{TODO: YouTube link}}$
 
 ![Gameplay](images/gameplay.png)
 
 ## Contents
-1. [Problem Description](#1-problem-description)
+1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it?)
 2. [Background](#2-background)
 3. [How to Play](#3-how-to-play)
 4. [Design](#4-design)
@@ -27,16 +27,13 @@ ECE 287, Fall 2026, Miami University, Dr. Peter Jamieson
 
 ---
 
-## 1. Problem Description
+## 1. What is Fin It To Win It?
 
-The goal of this project was to build a complete, playable video game entirely in hardware: written in Verilog, running on the DE1-SoC FPGA board, displayed on a VGA monitor and controlled with the board's push buttons. No processor or software is involved. Every pixel on the screen is calculated by digital logic as the monitor draws it.
+The goal of this project was to build a complete, playable video game entirely in hardware. It was written in Verilog and ran on the DE1-SoC FPGA board. Displayed on a VGA monitor and controlled with the board's push buttons. No processor or software is involved. Every pixel on the screen is calculated by digital logic as the monitor draws it.
 
 *Fin It To Win It* is a 30-second fishing game. The player steers a boat along the surface, lowers a hook into the ocean, and reels up whatever it catches. Fish of different sizes are worth different points, a treasure chest is worth the most, and the shark and floating trash take points away. The player picks Easy or Hard, and wins by reaching the goal score for that mode before time runs out.
 
-The main challenges were:
-- drawing a detailed, animated scene with no frame buffer (no memory holding the image),
-- building the game logic (movement, collisions, scoring, timing, menus) as state machines,
-- keeping the design fast enough to produce a clean 640×480 VGA image.
+*Made By:* Alison Hanshaw and Lily Phillips
 
 ## 2. Background
 
