@@ -172,9 +172,9 @@ The game is built from many small pieces of Verilog called **modules**. Each mod
 - **Drawing modules** decide what each object looks like. Their names end in `_Sprite` or `_Overlay`. For example, `Boat_Sprite` draws the boat.
 - **The top module** is called `fin_it_to_win_it`. It connects all the other modules. It also decides which object shows on top when two of them overlap.
 
-```mermaid
+<p align="center">
 <img width="684" height="1444" alt="5 1Overview" src="https://github.com/user-attachments/assets/31d1f1e2-cc44-44f3-909b-957185b6f9f9" />
-```
+</p>
 
 ### 5.2 Timing
 
@@ -195,9 +195,9 @@ The game is always in one of four stages.
 
 Pressing KEY3 on the end screen goes back to the menu. Pressing KEY0 goes back to the menu from any stage.
 
-```mermaid
+<p align="center">
 <img width="537" height="1210" alt="5 3GameFlow" src="https://github.com/user-attachments/assets/de08f2ab-bfa3-402d-8e88-de0e11004718" />
-```
+</p>
 
 The Play Again button needed special care. KEY3 is also the fishing button. Players are often holding it when time runs out. So the game ignores KEY3 for half a second after time runs out. Then it waits for the player to let go. Only a new press counts as Play Again.
 
@@ -209,9 +209,9 @@ The module `Game_Control` runs the hook and the score. The hook is always in one
 2. **Reel.** The hook rises on its own and carries the item. The shark and the chest rise at half speed because they are heavy.
 3. **Score.** The hook is back at the top. The game adds the points and sends the item back into the water. Then the hook goes back to the Fish state.
 
-```mermaid
+<p align="center">
 <img width="396" height="907" alt="5 4HookandScore" src="https://github.com/user-attachments/assets/d61e3ac3-4c55-4cd8-bc06-0c3a24e2dbd5" />
-```
+</p>
 
 **How the game knows the hook touched something.** Every object has an invisible rectangle around it. This rectangle is called a **hitbox**. The game checks if the hook's hitbox overlaps each item's hitbox. It checks all the items at the same time. This takes only four comparisons for each item.
 
