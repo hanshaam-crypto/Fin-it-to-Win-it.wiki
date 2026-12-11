@@ -3,7 +3,7 @@
 Lily Phillips ([@phill260](https://github.com/phill260)) and Alison Hanshaw ([@hanshaam-crypto](https://github.com/hanshaam-crypto))<br>
 ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieson
 
-**Demo video:** $\color{red}{\text{TODO: YouTube link}}$
+**Demo video:** [Youtube Video](https://youtu.be/vK-JNqZ7n-4)
 
 <p align="center">
   <img width="600" alt="gameplay" src="https://github.com/user-attachments/assets/dfed07de-c31d-4c0b-a60c-b37538b971ef" />
@@ -359,7 +359,7 @@ We built a full fishing game in Verilog on the DE1-SoC board. The game has a men
 
 ## 8. Pictures and Video
 
-**Full demo video:** $\color{red}{\text{TODO: YouTube link}}$
+**Full demo video:** [Youtube Video](https://youtu.be/vK-JNqZ7n-4)
 
 **Videos of each part of the game:**
 
