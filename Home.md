@@ -365,14 +365,17 @@ We built a full fishing game in Verilog on the DE1-SoC board. The game has a men
 
 | What you see | Video |
 |---|---|
-| Boat moving, hook going down and up | $\color{red}{\text{TODO: link}}$ |
-| Catching small, medium and large fish | $\color{red}{\text{TODO: link}}$ |
-| Shark eating a fish on the hook | $\color{red}{\text{TODO: link}}$ |
-| Catching the chest | $\color{red}{\text{TODO: link}}$ |
-| Shark knocking the chest off the hook | $\color{red}{\text{TODO: link}}$ |
-| Hard level with trash | $\color{red}{\text{TODO: link}}$ |
-| Level menu | $\color{red}{\text{TODO: link}}$ |
-| Timer running out and the Play Again screen | $\color{red}{\text{TODO: link}}$ |
+| Boat moving, hook going down and up | [Watch Video] ()|
+| Catching small, medium and large fish | [Watch Video] () |
+| Shark eating a fish on the hook |[Watch Video] () |
+| Catching the chest | [Watch Video] () |
+| Shark knocking the chest off the hook | [Watch Video] () |
+| Hard level with trash | [Watch Video] () |
+| Level menu Hard| [Watch Video] (https://github.com/user-attachments/assets/c653b887-de61-419d-ae69-40c112edf6a8) |
+| Level menu Easy| [Watch Video] (https://github.com/user-attachments/assets/572c654e-eccd-4894-b801-f35a93b22b92) |
+| Timer running out and the Play Again screen | [See Image] (https://github.com/user-attachments/assets/ebcbbfe1-3eee-4f52-851a-5a1c1d62bbde) |
+| Timer running out and the Win screen | [See Image] (https://github.com/user-attachments/assets/013ea5ce-71ad-4ba9-91bc-89c7da692a0f) |
+
 
 **Image of the Board.**
 <img width="600" alt="Screenshot 2026-12-10 171123" src="https://github.com/user-attachments/assets/ce782a3c-e1a2-48b6-a828-843d56f74b24" />
