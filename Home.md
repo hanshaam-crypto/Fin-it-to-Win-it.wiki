@@ -12,7 +12,7 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
 
 
 ## Contents
-1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it?)
+1. [What is Fin It To Win It?](#1-what-is-fin-it-to-win-it)
 2. [Background](#2-background)
 3. [How to Play](#3-how-to-play)
 4. [Features](#4-features)
@@ -23,8 +23,9 @@ ECE 287 - Digital Systems Design, Fall 2026, Miami University, Dr. Peter Jamieso
     - [5.4 Hook and Score](#54-hook-and-score)
     - [5.5 Items and Respawning](#55-items-and-respawning)
     - [5.6 Drawing](#56-drawing)
-    - [5.7 File Guide](#57-file-guide)
-    - [5.8 How to Extend The Project](#58-how-to-extend-the-project)
+    - [5.7 The Font](#57-the-font)
+    - [5.8 File Guide](#58-file-guide)
+    - [5.9 How to Extend The Project](#59-how-to-extend-the-project)
 6. [Results](#6-results)
 7. [Conclusion](#7-conclusion)
 8. [Pictures and Video](#8-pictures-and-video)
@@ -425,7 +426,7 @@ We used the AI Claude, to help with parts of this project. See [Section 9: AI Us
 
 ### Pictures
 
-- **Image Inspiration:** The original images for the fish, shark, chest, coral, and fisherman were images that we found online by searching "cute clipart of ...". Here is the original doc where all the images were held, [InsirationImages](https://github.com/user-attachments/assets/aafd555a-637f-48d3-9bb2-053e22d88db2)
+- **Image Inspiration:** The original images for the fish, shark, chest, coral, hook, and fisherman were images that we found online by searching "cute clipart of ...". Here is the original doc where all the images were held, [InspirationImages](https://github.com/user-attachments/assets/aafd555a-637f-48d3-9bb2-053e22d88db2)
 - **Execution:** Originally, the game was fully implemented on Visual Studio Code (VS Code) as it was most familiar to us. After we realized we could not use full images and instead had to use pixel art, we used Claude to generate and teach us how to make pixels. The pixels were based off of the orignal images. 
 
 
