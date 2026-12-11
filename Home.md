@@ -367,9 +367,9 @@ We built a full fishing game in Verilog on the DE1-SoC board. The game has a men
 |---|---|
 | Boat moving, hook going down and up | [Watch Video](https://youtu.be/5HArnfDsBmQ) |
 | Catching small, medium and large fish | [Watch Video](https://youtu.be/0H93pcKyNVE) |
-| Shark eating a fish on the hook |<a href="https://github.com/user-attachments/assets/3e460331-5c3a-47c2-a620-3c03b6b72650">Watch Video</a> |
-| Catching the chest | [Watch Video](https://github.com/user-attachments/assets/392f46a1-e92a-4917-9759-31f115ff112e) |
-| Shark knocking the chest off the hook | [Watch Video](https://github.com/user-attachments/assets/392f46a1-e92a-4917-9759-31f115ff112e) |
+| Shark eating a fish on the hook | [Watch Video](https://youtu.be/cNweTzZLrv4) |
+| Catching the chest | [Watch Video](https://youtu.be/xcxsN4C2N5I) |
+| Shark knocking the chest off the hook | [Watch Video](https://youtu.be/xcxsN4C2N5I) |
 | Hard level with trash | [Watch Video](https://youtu.be/HQLwlf2qmBE) |
 | Level menu Hard| [See Image](https://github.com/user-attachments/assets/c653b887-de61-419d-ae69-40c112edf6a8) |
 | Level menu Easy| [See Image](https://github.com/user-attachments/assets/572c654e-eccd-4894-b801-f35a93b22b92) |
