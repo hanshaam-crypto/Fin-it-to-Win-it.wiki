@@ -173,7 +173,7 @@ The game is built from many small pieces of Verilog called **modules**. Each mod
 - **The top module** is called `fin_it_to_win_it`. It connects all the other modules. It also decides which object shows on top when two of them overlap.
 
 <p align="center">
-<img width="684" height="1444" alt="5 1Overview" src="https://github.com/user-attachments/assets/31d1f1e2-cc44-44f3-909b-957185b6f9f9" />
+<img width="200" alt="5 1Overview" src="https://github.com/user-attachments/assets/31d1f1e2-cc44-44f3-909b-957185b6f9f9" />
 </p>
 
 ### 5.2 Timing
