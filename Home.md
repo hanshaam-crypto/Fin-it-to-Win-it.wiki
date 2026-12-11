@@ -416,7 +416,7 @@ Our professor, Dr. Peter Jamieson, gave us this file. It controls the timing for
 // and ideas from Alejandro and Wills project: https://github.com/alecamaracm/Verilog-Game-Engine-with-PowerPoint-designer/wiki
 ```
 
-**Pin assignments**
+**Pin assignments:**
 The file that connects our code to the board's buttons and VGA port came from our class. It is called `DE1_SoC_sets_up_pins.qsf`.
 
 ### AI
@@ -425,8 +425,8 @@ We used the AI Claude, to help with parts of this project. See [Section 9: AI Us
 
 ### Pictures
 
-- **Image Inspiration** The original images for the fish, sharck, chest, coral, and fisherman were images that we found online by searching "cute clipart of ...". Here is the original doc where all the images were held, [InsirationImages](https://github.com/user-attachments/assets/aafd555a-637f-48d3-9bb2-053e22d88db2)
-- **Execution** Originally, the game was fully implemented on Visual Studio Code (VS Code) as it was most familiar to us. After we realized we could not use full images and instead had to use pixel art, we used Claude to generate and teach us how to make pixels. The pixels were based off of the orignal images. 
+- **Image Inspiration:** The original images for the fish, shark, chest, coral, and fisherman were images that we found online by searching "cute clipart of ...". Here is the original doc where all the images were held, [InsirationImages](https://github.com/user-attachments/assets/aafd555a-637f-48d3-9bb2-053e22d88db2)
+- **Execution:** Originally, the game was fully implemented on Visual Studio Code (VS Code) as it was most familiar to us. After we realized we could not use full images and instead had to use pixel art, we used Claude to generate and teach us how to make pixels. The pixels were based off of the orignal images. 
 
 
 ### Tools
