@@ -425,8 +425,9 @@ We used the AI Claude, to help with parts of this project. See [Section 9: AI Us
 
 ### Pictures
 
-- **Pixel art:** TODO: say where the fish, shark, chest, boat and fisherman art came from.
-- **Coral:** Claude drew the coral based on example coral pictures we found online. TODO: add links to those pictures if you still have them.
+- **Image Inspiration** The original images for the fish, sharck, chest, coral, and fisherman were images that we found online by searching "cute clipart of ...". Here is the original doc where all the images were held, [InsirationImages](https://github.com/user-attachments/assets/aafd555a-637f-48d3-9bb2-053e22d88db2)
+- **Execution** Originally, the game was fully implemented on Visual Studio Code (VS Code) as it was most familiar to us. After we realized we could not use full images and instead had to use pixel art, we used Claude to generate and teach us how to make pixels. The pixels were based off of the orignal images. 
+
 
 ### Tools
 
